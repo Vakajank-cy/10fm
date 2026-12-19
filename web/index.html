@@ -20,23 +20,24 @@
 <body>
 <main>
   <div class="logo">FM</div>
-  <h1 data-en="10 FM" data-lt="10 FM">10 FM</h1>
+  <h1 data-en="10 FM" data-lt="10 FM" data-ru="10 FM">10 FM</h1>
   <p id="msg" data-en="The station page is not reachable right now. You can still try to play the radio, or try again in a moment."
-     data-lt="Stoties puslapis dabar nepasiekiamas. Vis tiek gali bandyti paleisti radiją arba pabandyti dar kartą po minutės.">The station page is not reachable right now.</p>
+     data-lt="Stoties puslapis dabar nepasiekiamas. Vis tiek gali bandyti paleisti radiją arba pabandyti dar kartą po minutės." data-ru="Страница станции сейчас недоступна. Можно всё равно попробовать включить радио или повторить через минуту.">The station page is not reachable right now.</p>
   <div class="row">
-    <button class="play" id="play" data-en="▶ Play" data-lt="▶ Groti">▶ Play</button>
-    <button class="retry" id="retry" data-en="Try again" data-lt="Bandyti dar kartą">Try again</button>
+    <button class="play" id="play" data-en="▶ Play" data-lt="▶ Groti" data-ru="▶ Играть">▶ Play</button>
+    <button class="retry" id="retry" data-en="Try again" data-lt="Bandyti dar kartą" data-ru="Попробовать снова">Try again</button>
   </div>
   <audio id="a" preload="none"></audio>
 </main>
 <script>
   var STATION = 'https://desktop-vo10fn0.tailca3915.ts.net/';
-  var lt = /^lt\b/i.test(navigator.language || '');
-  document.querySelectorAll('[data-en]').forEach(function (el) { el.textContent = el.getAttribute(lt ? 'data-lt' : 'data-en'); });
+  var lang = (navigator.language || 'en').slice(0, 2).toLowerCase(); if (lang === 'uk' || lang === 'be') lang = 'ru'; if (lang !== 'lt' && lang !== 'ru') lang = 'en';
+  var lt = lang === 'lt'; document.documentElement.lang = lang;
+  document.querySelectorAll('[data-en]').forEach(function (el) { el.textContent = el.getAttribute('data-' + lang) || el.getAttribute('data-en'); });
   var a = document.getElementById('a'), b = document.getElementById('play');
   b.onclick = function () {
-    if (a.paused) { a.src = STATION + 'stream?t=' + Date.now(); a.play().catch(function () {}); b.textContent = lt ? '❚❚ Sustabdyti' : '❚❚ Pause'; }
-    else { a.pause(); a.removeAttribute('src'); a.load(); b.textContent = lt ? '▶ Groti' : '▶ Play'; }
+    if (a.paused) { a.src = STATION + 'stream?t=' + Date.now(); a.play().catch(function () {}); b.textContent = lt ? '❚❚ Sustabdyti' : lang === 'ru' ? '❚❚ Пауза' : '❚❚ Pause'; }
+    else { a.pause(); a.removeAttribute('src'); a.load(); b.textContent = lt ? '▶ Groti' : lang === 'ru' ? '▶ Играть' : '▶ Play'; }
   };
   document.getElementById('retry').onclick = function () { location.href = STATION; };
 </script>
