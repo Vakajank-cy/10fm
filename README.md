@@ -23,9 +23,18 @@ Get **`10FM.exe`** from **[Releases](../../releases/latest)** (Windows 10 and 11
 - **Start with Windows** (right-click the icon) — starts quietly next to the clock
 - **Updates by itself** — checks once a day and, with one click, downloads the new version and restarts
 
-## Also on phones
+## Mac, Linux, Android and iPhone
 
-There are 10 FM apps for Android and iPhone too — ask on the station's page.
+The same [release](../../releases/latest) also has 10 FM for other devices:
+
+| Device | File |
+|---|---|
+| Mac | `10FM-x.y.z-mac-arm64.dmg` (Apple chip) or `-mac-x64.dmg` (Intel). First launch: right-click the app → Open |
+| Linux | `10FM-x.y.z-linux-x64.AppImage` or `.deb` |
+| Android | `10FM.apk` |
+| iPhone | `10FM.ipa` (install with AltStore or Sideloadly) |
+
+For radio, TV and Control Center in one phone app, see [10](https://github.com/Vakajank-cy/10-app).
 
 ## Changes
 

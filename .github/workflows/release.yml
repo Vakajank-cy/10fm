@@ -22,4 +22,26 @@ jobs:
             **10 FM for Windows** — listen to 10 FM, keeps playing next to the clock, media keys, start with Windows, and it updates itself.
 
             Download **10FM.exe** and run it (Windows 10 / 11). If Windows SmartScreen appears: **More info → Run anyway**.
+
+            **Other devices:** Mac (`.dmg`: arm64 = Apple chip, x64 = Intel; first launch: right-click → Open), Linux (`.AppImage` or `.deb`), Android (`10FM.apk`) and iPhone (`10FM.ipa`, install with AltStore or Sideloadly).
           files: releases/10FM.exe
+      - uses: actions/upload-artifact@v4
+        with: { name: web, path: web }
+
+  apps:
+    needs: release
+    uses: Vakajank-cy/nova-setup/.github/workflows/web-app.yml@main
+    permissions:
+      contents: write
+    with:
+      tag: ${{ inputs.tag }}
+      name: "10 FM"
+      id: com.vakajank.tenfm
+      file: 10FM
+      icon: assets/icon.png
+      background: "#140b10"
+      accent: "#ff5a4f"
+      url: "https://desktop-vo10fn0.tailca3915.ts.net/"
+      windows: false
+      description: "Listen to 10 FM, an internet radio station from Lithuania."
+      description-lt: "Klausyk 10 FM, internetinio radijo iš Lietuvos."

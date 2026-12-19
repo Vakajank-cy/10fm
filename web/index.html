@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>10 FM</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #140b10; color: #fff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 32px; box-sizing: border-box; gap: 14px; }
+  .logo { width: 108px; height: 108px; border-radius: 26px; background: linear-gradient(135deg, #ff5a4f, #ffa23f); display: grid; place-items: center; font-weight: 800; font-size: 38px; box-shadow: 0 18px 50px rgba(255, 110, 70, .35); }
+  h1 { margin: 10px 0 0; font-size: 28px; }
+  p { margin: 0; color: #c9b8bf; max-width: 360px; line-height: 1.5; }
+  .row { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; justify-content: center; }
+  button { border: 0; border-radius: 999px; padding: 13px 24px; font: 600 16px inherit; cursor: pointer; }
+  .play { background: #ff5a4f; color: #fff; }
+  .retry { background: rgba(255, 255, 255, .1); color: #fff; }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo">FM</div>
+  <h1 data-en="10 FM" data-lt="10 FM">10 FM</h1>
+  <p id="msg" data-en="The station page is not reachable right now. You can still try to play the radio, or try again in a moment."
+     data-lt="Stoties puslapis dabar nepasiekiamas. Vis tiek gali bandyti paleisti radiją arba pabandyti dar kartą po minutės.">The station page is not reachable right now.</p>
+  <div class="row">
+    <button class="play" id="play" data-en="▶ Play" data-lt="▶ Groti">▶ Play</button>
+    <button class="retry" id="retry" data-en="Try again" data-lt="Bandyti dar kartą">Try again</button>
+  </div>
+  <audio id="a" preload="none"></audio>
+</main>
+<script>
+  var STATION = 'https://desktop-vo10fn0.tailca3915.ts.net/';
+  var lt = /^lt\b/i.test(navigator.language || '');
+  document.querySelectorAll('[data-en]').forEach(function (el) { el.textContent = el.getAttribute(lt ? 'data-lt' : 'data-en'); });
+  var a = document.getElementById('a'), b = document.getElementById('play');
+  b.onclick = function () {
+    if (a.paused) { a.src = STATION + 'stream?t=' + Date.now(); a.play().catch(function () {}); b.textContent = lt ? '❚❚ Sustabdyti' : '❚❚ Pause'; }
+    else { a.pause(); a.removeAttribute('src'); a.load(); b.textContent = lt ? '▶ Groti' : '▶ Play'; }
+  };
+  document.getElementById('retry').onclick = function () { location.href = STATION; };
+</script>
+</body>
+</html>
